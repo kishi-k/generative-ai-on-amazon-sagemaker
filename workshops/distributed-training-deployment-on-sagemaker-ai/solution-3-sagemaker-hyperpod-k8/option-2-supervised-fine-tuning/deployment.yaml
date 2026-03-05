@@ -6,7 +6,7 @@ metadata:
 spec:
   modelName: qwen3-4b-instruct-sft
   endpointName: qwen3-4b-instruct-sft-endpoint
-  instanceType: ml.g5.12xlarge
+  instanceType: ml.g5.8xlarge
   invocationEndpoint: invocations
   modelSourceConfig:
     modelSourceType: fsx
@@ -16,9 +16,9 @@ spec:
   worker:
     resources:
       limits:
-        nvidia.com/gpu: 4
+        nvidia.com/gpu: 1
       requests:
-        nvidia.com/gpu: 4
+        nvidia.com/gpu: 1
     image: 763104351884.dkr.ecr.us-east-1.amazonaws.com/vllm:0.14.0-gpu-py312-cu129-ubuntu22.04-sagemaker
     modelInvocationPort:
       containerPort: 8080
@@ -42,4 +42,4 @@ spec:
       - name: SM_VLLM_KV_CACHE_DTYPE
         value: "auto"
       - name: SM_VLLM_TENSOR_PARALLEL_SIZE
-        value: "4"
+        value: "1"

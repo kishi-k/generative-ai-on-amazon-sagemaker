@@ -45,9 +45,9 @@ spec:
               imagePullPolicy: Always
               resources:
                 requests:
-                  nvidia.com/gpu: 4
+                  nvidia.com/gpu: 1
                 limits:
-                  nvidia.com/gpu: 4
+                  nvidia.com/gpu: 1
               env:
                 - name: LOGLEVEL
                   value: "INFO"
@@ -75,8 +75,8 @@ spec:
                 - |
                   pip install --no-cache-dir -r /data/shared/option-2-supervised-fine-tuning/requirements.txt && \
                   torchrun \
-                  --nnodes=1 \
-                  --nproc_per_node=4 \
+                  --nnodes=2 \
+                  --nproc_per_node=1 \
                   --rdzv_backend=c10d \
                   --rdzv_endpoint=${PET_RDZV_ENDPOINT} \
                   --rdzv_id=qwen3-4b-instruct-sft \
